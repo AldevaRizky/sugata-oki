@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sugata Oki — Photo Documentation Collage Studio
+
+A responsive Next.js web application built for both desktop and Android mobile devices to capture or upload photos, crop them cleanly to fit each slot, apply customizable timestamp and department tag watermarks, and export a high-resolution 3-photo documentation collage.
+
+## Features
+
+- **Desktop & Android Friendly**: Responsive layout with touch-friendly cropping (pinch-to-zoom, pan, rotate) and desktop drag-and-drop upload.
+- **Direct Camera & File Upload**:
+  - Live in-browser camera capture (`getUserMedia`) with front/rear camera switching.
+  - Native mobile camera/gallery fallback (`capture="environment"`) for HTTP local network access.
+- **Interactive Cropper**: Built with `react-easy-crop`, supporting pan, zoom (`1x–4x`), `90°` rotation, and automatic slot aspect ratio locking with re-crop support.
+- **3-Slot Documentation Collage Layout**:
+  - **Slot #1 (Top-Left)** & **Slot #2 (Top-Right)** side-by-side in the top row.
+  - **Slot #3 (Bottom-Wide)** spanning full width in the bottom row.
+  - Adjustable white frame spacing (**Compact / Normal / Wide**) and slot position swapping.
+- **Automatic & Editable Watermarks**:
+  - Auto-fills current date & time (`D MMMM YYYY at HH.mm.ss`) and default tag (`#Dept. Sistem & Standarisasi`), automatically appending `#Biro Kalibrasi` on the bottom slot.
+  - Supports manual editing per slot, saved custom tag presets in `localStorage`, and soft/strong contrast shadow options.
+- **High-Resolution Export & Share**: Exports a `2400 × 1560 px` white-bordered collage in **JPG** or **PNG**, plus native Web Share API support on compatible mobile browsers.
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack)
+- [React 19](https://react.dev) & TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [react-easy-crop](https://github.com/ValentinH/react-easy-crop) & [Lucide Icons](https://lucide.dev)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser, or access it from an Android device on the same local network using your machine's LAN IP.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Start the development server
+- `npm run build` — Build for production
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
